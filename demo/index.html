@@ -2,36 +2,129 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Slant rhyme font</title>
-<meta name="claude:search" content="A playground for Slant, a font that hears rhymes. You type lyrics in a big text box and matching sounds light up in the same colour, like a rap breakdown video. A small neural net inside the font file does it. There is an x-ray view of its neurons, a colour key for 15 vowel sounds and nonsense poetry to test it with. White or black page with bright marker colours. Also: smart font, lyric highlighter, rhyme highlighter.">
+<title>Slant — A font that hears rhymes</title>
+<meta name="description" content="A live playground for Slant, a font that hears rhymes. Type lyrics in the box and matching sounds light up automatically — powered by a tiny neural network inside the font file with zero JavaScript.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <style>
 @font-face{font-family:Slant;src:url(Slant.woff2) format("woff2");font-display:block}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0b0a);--ink:light-dark(#141210,#f6f3ee);--soft:light-dark(#5d5852,#b1aaa1)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0c0b0a);
+  --surface:light-dark(#f6f4f0,#151412);
+  --surface-bar:light-dark(#ece9e2,#1d1b18);
+  --ink:light-dark(#141210,#f6f3ee);
+  --soft:light-dark(#5d5852,#b1aaa1);
+  --border:light-dark(rgba(20,18,16,.18),rgba(246,243,238,.18));
+  --border-strong:light-dark(rgba(20,18,16,.38),rgba(246,243,238,.36));
+  --accent:#28dcf2;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(32px,4.5vw,72px);padding-inline:max(5vw,16px)}
 .flip{--bg:light-dark(#141210,#f6f3ee);--ink:light-dark(#fff,#0c0b0a);background:var(--bg);color:var(--ink)}
 h1,h2{font-weight:800;font-stretch:88%;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:34px}h2{font-size:clamp(30px,4.4vw,48px);margin-bottom:14px}
+h1{font-size:34px;display:inline-flex;align-items:center;gap:10px}
+h2{font-size:clamp(30px,4.4vw,48px);margin-bottom:14px}
 p,ul{margin:0 0 14px;max-width:62ch}ul{padding-left:1.1em}li{margin-bottom:6px}
 .slant{font-family:Slant,sans-serif;max-width:none;margin:0;font-feature-settings:"ss01" var(--neurons,0),"ss02" var(--calm,0)}
 .xray{--neurons:1}.calm{--calm:1}
 
-header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:clamp(16px,3vw,36px)}header p{margin:0}
-.hero{padding-top:clamp(18px,2.4vw,32px)}
-#pad{display:block;width:100%;min-height:min(42vh,calc(var(--size)*3.9px));padding:0;border:0;outline:0;resize:none;overflow:hidden;background:none;color:inherit;
-font-size:calc(var(--size)*1px);line-height:1.3;field-sizing:content;caret-color:currentColor}
-#pad.xray{line-height:2.45;padding-top:.42em}#pad::placeholder{color:inherit;opacity:.45}
-.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
-button,.switch{min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:22px;background:none;color:inherit;font:600 16px/1 Archivo,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
-.switch:has(:checked),button:hover{background:var(--ink);color:var(--bg)}
+/* Header */
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-bottom:clamp(16px,2.4vw,28px)}
+.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.brand p{margin:0;color:var(--soft)}
+.brand-pill{display:inline-flex;align-items:center;font:800 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:var(--accent);color:#141210;vertical-align:middle}
+.head-links{display:flex;align-items:center;gap:8px}
+.head-btn{min-height:36px;padding:0 14px;border:1.5px solid var(--border-strong);border-radius:999px;background:none;color:var(--ink);font:600 14px/1 Archivo,system-ui,sans-serif;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.head-btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* Hero & Clearly Interactive Editor Card */
+.hero{padding-top:clamp(18px,2.4vw,30px)}
+.pad-shell{
+  position:relative;
+  background:var(--surface);
+  border:2px solid var(--border-strong);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 10px 30px light-dark(rgba(20,18,16,.06),rgba(0,0,0,.35));
+  transition:border-color .16s ease, box-shadow .16s ease;
+  cursor:text;
+}
+.pad-shell:hover{
+  border-color:light-dark(rgba(20,18,16,.62),rgba(246,243,238,.55));
+}
+.pad-shell:focus-within{
+  border-color:var(--accent);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 26%,transparent), 0 14px 36px light-dark(rgba(20,18,16,.09),rgba(0,0,0,.45));
+}
+.pad-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;
+  padding:10px 18px;
+  background:var(--surface-bar);
+  border-bottom:1.5px solid var(--border);
+  font:700 12.5px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;
+  letter-spacing:.04em;
+  color:var(--soft);
+  user-select:none;
+  cursor:default;
+}
+.pad-status{display:inline-flex;align-items:center;gap:9px;color:var(--ink)}
+.dot{
+  width:9px;height:9px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 65%,transparent);
+  animation:pulse 2.2s infinite;
+  flex-shrink:0;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 65%,transparent)}
+  70%{box-shadow:0 0 0 8px transparent}
+  100%{box-shadow:0 0 0 0 transparent}
+}
+.pad-bar-right{display:inline-flex;align-items:center;gap:10px}
+.pad-clear{
+  min-height:28px;padding:0 11px;border:1.5px solid var(--border-strong);border-radius:999px;
+  background:var(--bg);color:var(--ink);font:700 12px/1 Archivo,system-ui,sans-serif;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.pad-clear:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pad-wrap{padding:clamp(16px,2.4vw,30px) clamp(18px,2.8vw,34px)}
+#pad{
+  display:block;width:100%;min-height:min(36vh,calc(var(--size)*3.6px));
+  padding:0;border:0;outline:0;resize:none;overflow:hidden;
+  background:transparent;color:inherit;
+  font-size:calc(var(--size)*1px);line-height:1.32;field-sizing:content;
+  caret-color:var(--accent);
+}
+#pad.xray{line-height:2.45;padding-top:.42em}
+#pad::placeholder{color:var(--soft);opacity:.65}
+.pad-foot{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;
+  padding:9px 18px;
+  border-top:1px dashed var(--border);
+  font-size:13px;color:var(--soft);
+  user-select:none;
+  cursor:default;
+}
+.pad-foot kbd{
+  font:700 11.5px/1 ui-monospace,Consolas,monospace;
+  padding:2px 6px;border-radius:5px;border:1px solid var(--border-strong);
+  background:var(--bg);color:var(--ink);
+}
+
+/* Controls below editor */
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+.tools-label{font:700 12px/1 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin-right:2px}
+button,.switch{min-height:42px;padding:0 16px;border:2px solid var(--ink);border-radius:22px;background:none;color:inherit;font:600 15px/1 Archivo,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:9px;transition:background .12s,color .12s}
+.switch:has(:checked),button:hover,button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .switch input{appearance:none;width:0;height:0;margin:0;position:absolute}
 :is(button,a):focus-visible,.switch:has(:focus-visible){outline:3px solid #ff5a3c;outline-offset:3px}
-.size{display:inline-flex;align-items:center;gap:10px;margin-left:auto}input[type=range]{width:120px;height:44px;accent-color:var(--ink)}
+.size{display:inline-flex;align-items:center;gap:10px;margin-left:auto;font-weight:600;font-size:15px}
+input[type=range]{width:120px;height:42px;accent-color:var(--ink)}
 
+/* Vowel key & sections */
 .key{display:grid;grid-template-columns:repeat(15,minmax(0,1fr))}
 .key p{padding:clamp(30px,5vw,80px) 0;text-align:center;color:#141210;font-size:clamp(20px,2.1vw,32px);line-height:1.3}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 5vw;margin-top:28px}
@@ -43,20 +136,50 @@ button,.switch{min-height:44px;padding:0 18px;border:2px solid var(--ink);border
 #bars{display:grid;gap:22px;align-content:start}#bars b{display:block;font-size:clamp(34px,4.6vw,60px);line-height:1;font-stretch:88%;margin-bottom:4px}
 #bars i{display:block;height:18px;margin-top:8px;background:linear-gradient(var(--ink) 0 0) 0/var(--n) 100% no-repeat color-mix(in srgb,var(--ink) 14%,transparent)}
 .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 6vw}
-pre{overflow-x:auto;margin:0 0 14px;padding:18px 20px;background:var(--ink);color:var(--bg);font:15px/1.55 ui-monospace,Consolas,monospace}
+pre{overflow-x:auto;margin:0 0 14px;padding:18px 20px;border-radius:12px;background:var(--ink);color:var(--bg);font:15px/1.55 ui-monospace,Consolas,monospace}
 footer{font-size:15px;color:var(--soft)}a{color:inherit}
 @media(max-width:900px){.key{grid-template-columns:repeat(5,minmax(0,1fr))}.key p{padding:20px 0}}
-@media(max-width:640px){.three,.split{grid-template-columns:minmax(0,1fr)}.size{margin-left:0}}
+@media(max-width:640px){.three,.split{grid-template-columns:minmax(0,1fr)}.size{margin-left:0}.pad-foot .hint-extra{display:none}}
 </style>
 </head>
 <body>
 <main>
 <section class="band hero">
-  <header><h1>Slant</h1><p>A font that hears rhymes. Type anything.</p></header>
-  <textarea id="pad" class="slant" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="write your own line" aria-label="Type here to see which words rhyme" style="--size:64"></textarea>
+  <header>
+    <div class="brand">
+      <h1>Slant <span class="brand-pill">Live Font</span></h1>
+      <p>A font that hears rhymes — click inside the box below and type anything.</p>
+    </div>
+    <div class="head-links">
+      <button type="button" class="head-btn" id="theme" aria-label="Toggle light or dark theme">◐ Theme</button>
+      <a class="head-btn" href="https://github.com/DoppeyFR67/slant" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </header>
+
+  <div class="pad-shell" id="shell">
+    <div class="pad-bar">
+      <span class="pad-status" id="status"><span class="dot" aria-hidden="true"></span><span id="status-text">LIVE EDITOR — CLICK BELOW &amp; START TYPING</span></span>
+      <span class="pad-bar-right">
+        <span id="stats">3 lines</span>
+        <button type="button" class="pad-clear" data-text="">✕ Clear &amp; write your own</button>
+      </span>
+    </div>
+    <div class="pad-wrap">
+      <textarea id="pad" class="slant" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Start typing your own lyrics here — matching sounds will light up automatically..." aria-label="Live lyric editor: type here to see which words rhyme" style="--size:64"></textarea>
+    </div>
+    <div class="pad-foot">
+      <span>✏️ Editable text box — click anywhere above or press <kbd>Enter</kbd> to start a new line</span>
+      <span class="hint-extra">Zero JS highlighting · 100% OpenType neural net</span>
+    </div>
+  </div>
+
   <div class="tools">
-    <button data-text="neon">Neon verse</button><button data-text="ough">One spelling, five sounds</button><button data-text="toves">Nonsense poem</button><button data-text="">Clear</button>
-    <label class="switch"><input type="checkbox" id="calm">Rhymes only</label><label class="switch"><input type="checkbox" id="xray">X-ray</label>
+    <span class="tools-label">Try preset:</span>
+    <button type="button" data-text="neon">Neon verse</button>
+    <button type="button" data-text="ough">One spelling, five sounds</button>
+    <button type="button" data-text="toves">Nonsense poem</button>
+    <label class="switch"><input type="checkbox" id="calm">Rhymes only</label>
+    <label class="switch"><input type="checkbox" id="xray">X-ray neurons</label>
     <label class="size">Size <input type="range" id="size" min="16" max="120" value="64"></label>
   </div>
 </section>
@@ -103,7 +226,7 @@ footer{font-size:15px;color:var(--soft)}a{color:inherit}
 .lyrics {
   font-feature-settings: "ss02";
 }</pre>
-    <button id="copy">Copy CSS</button> <button id="save" hidden>Download font</button></div>
+    <button type="button" id="copy">Copy CSS</button> <button type="button" id="save" hidden>Download font</button></div>
     <div><h2>Good to know</h2><ul id="limits"></ul></div>
   </div>
 </section>
@@ -111,7 +234,7 @@ footer{font-size:15px;color:var(--soft)}a{color:inherit}
 <footer class="band">Letters based on Archivo (SIL Open Font License). Pronunciations learned from the CMU Pronouncing Dictionary, word counts from wordfreq. The poem is Lewis Carroll’s “Jabberwocky”, 1871.</footer>
 <script>
 {
-const $=id=>document.getElementById(id),pad=$('pad'),texts={
+const $=id=>document.getElementById(id),pad=$('pad'),shell=$('shell'),statusText=$('status-text'),stats=$('stats'),texts={
 neon:`neon on my sleeve, I believe
 in the scene that I weave
 let the night breathe`,
@@ -122,24 +245,55 @@ toves:`’Twas brillig, and the slithy toves
 Did gyre and gimble in the wabe
 All mimsy were the borogoves
 And the mome raths outgrabe`};
+
+const presetBtns=[...document.querySelectorAll('.tools [data-text]')];
+const setActive=name=>presetBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.text===name)));
+const updateStats=()=>{
+  const v=pad.value;
+  if(!v.trim()){stats.textContent='empty — type away';return}
+  const lines=v.split('\n').filter(l=>l.trim()).length;
+  const words=(v.trim().match(/\S+/g)||[]).length;
+  stats.textContent=`${lines} ${lines===1?'line':'lines'} · ${words} ${words===1?'word':'words'}`;
+};
+
 const pen=document.createElement('canvas').getContext('2d');
 let auto=true; // text is as large as the width allows, until the size is set by hand
 const fit=()=>{
   if(auto){
     pen.font='100px Slant';
-    const widest=Math.max(...(pad.value||texts.neon).split('\n').map(l=>pen.measureText(l).width)),size=Math.floor(Math.min(96,Math.max(16,97*pad.clientWidth/widest)));
+    const widest=Math.max(1,...(pad.value||texts.neon).split('\n').map(l=>pen.measureText(l).width));
+    const size=Math.floor(Math.min(88,Math.max(18,95*pad.clientWidth/widest)));
     $('size').value=size;pad.style.setProperty('--size',size);
   }
   if(!CSS.supports('field-sizing','content')){pad.style.height='auto';pad.style.height=pad.scrollHeight+'px'}
+  updateStats();
 };
-const show=t=>{pad.value=t;auto=true;fit()};
-document.querySelectorAll('[data-text]').forEach(b=>b.onclick=()=>{show(texts[b.dataset.text]??'');if(!b.dataset.text)pad.focus()});
-pad.oninput=fit;
+const show=(name)=>{
+  pad.value=texts[name]??'';
+  auto=true;
+  setActive(name);
+  fit();
+};
+document.querySelectorAll('[data-text]').forEach(b=>b.onclick=()=>{
+  show(b.dataset.text);
+  pad.focus();
+  if(!b.dataset.text)pad.setSelectionRange(0,0);
+});
+shell.onclick=e=>{if(!e.target.closest('button,a,label,input'))pad.focus()};
+pad.onfocus=()=>{statusText.textContent='TYPING LIVE — RHYMES UPDATE AS YOU TYPE'};
+pad.onblur=()=>{statusText.textContent='LIVE EDITOR — CLICK BELOW & START TYPING'};
+pad.oninput=()=>{setActive('');fit()};
 for(const mode of ['xray','calm'])$(mode).onchange=e=>{pad.classList.toggle(mode,e.target.checked);fit()};
 $('size').oninput=e=>{auto=false;pad.style.setProperty('--size',e.target.value);fit()};
-show(texts.neon);
+show('neon');
 document.fonts.load('40px Slant').then(fit);
 addEventListener('resize',fit);
+
+$('theme').onclick=()=>{
+  const root=document.documentElement;
+  const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme=dark?'light':'dark';
+};
 
 const key={see:'#28dcf2',sit:'#35dcab',say:'#4acc5d',bed:'#c0e73f',cat:'#fdde32',my:'#fcab19',hot:'#fe7825',now:'#f84b4b',more:'#ff85a2',boy:'#fabcda',go:'#ef80ed',book:'#b48df4',you:'#68a5ff',up:'#dec39c',her:'#adaecd'};
 $('key').innerHTML=Object.entries(key).map(([w,c])=>`<p class="slant" style="background:${c}">${w}</p>`).join('');
@@ -155,7 +309,7 @@ $('limits').innerHTML=['It compares sounds along one line. A font can’t see pa
 $('copy').onclick=async e=>{try{await navigator.clipboard.writeText($('css').textContent);e.target.textContent='Copied'}catch{e.target.textContent='Select the text to copy it'}};
 
 const save=$('save'),file='Slant.woff2';
-if(self.claude?.use)claude.use('downloads').then(d=>{ // on claude.ai the page has to ask the viewer first
+if(self.claude?.use)claude.use('downloads').then(d=>{
   if(!d)return;
   save.hidden=false;
   save.onclick=async()=>{try{await d.save({filename:file,data:await(await fetch(file)).blob()});save.textContent='Saved'}catch(e){if(e.code!=='declined')save.textContent='Can’t save files here'}};
@@ -163,6 +317,5 @@ if(self.claude?.use)claude.use('downloads').then(d=>{ // on claude.ai the page h
 else{save.hidden=false;save.onclick=()=>Object.assign(document.createElement('a'),{href:file,download:file}).click()}
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
