@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slant rhyme font</title>
+<meta name="claude:search" content="A playground for Slant, a font that hears rhymes. You type lyrics in a big text box and matching sounds light up in the same colour, like a rap breakdown video. A small neural net inside the font file does it. There is an x-ray view of its neurons, a colour key for 15 vowel sounds and nonsense poetry to test it with. White or black page with bright marker colours. Also: smart font, lyric highlighter, rhyme highlighter.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<style>
+@font-face{font-family:Slant;src:url(Slant.woff2) format("woff2");font-display:block}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0b0a);--ink:light-dark(#141210,#f6f3ee);--soft:light-dark(#5d5852,#b1aaa1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,4.5vw,72px);padding-inline:max(5vw,16px)}
+.flip{--bg:light-dark(#141210,#f6f3ee);--ink:light-dark(#fff,#0c0b0a);background:var(--bg);color:var(--ink)}
+h1,h2{font-weight:800;font-stretch:88%;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:34px}h2{font-size:clamp(30px,4.4vw,48px);margin-bottom:14px}
+p,ul{margin:0 0 14px;max-width:62ch}ul{padding-left:1.1em}li{margin-bottom:6px}
+.slant{font-family:Slant,sans-serif;max-width:none;margin:0;font-feature-settings:"ss01" var(--neurons,0),"ss02" var(--calm,0)}
+.xray{--neurons:1}.calm{--calm:1}
+
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:clamp(16px,3vw,36px)}header p{margin:0}
+.hero{padding-top:clamp(18px,2.4vw,32px)}
+#pad{display:block;width:100%;min-height:min(42vh,calc(var(--size)*3.9px));padding:0;border:0;outline:0;resize:none;overflow:hidden;background:none;color:inherit;
+font-size:calc(var(--size)*1px);line-height:1.3;field-sizing:content;caret-color:currentColor}
+#pad.xray{line-height:2.45;padding-top:.42em}#pad::placeholder{color:inherit;opacity:.45}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
+button,.switch{min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:22px;background:none;color:inherit;font:600 16px/1 Archivo,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.switch:has(:checked),button:hover{background:var(--ink);color:var(--bg)}
+.switch input{appearance:none;width:0;height:0;margin:0;position:absolute}
+:is(button,a):focus-visible,.switch:has(:focus-visible){outline:3px solid #ff5a3c;outline-offset:3px}
+.size{display:inline-flex;align-items:center;gap:10px;margin-left:auto}input[type=range]{width:120px;height:44px;accent-color:var(--ink)}
+
+.key{display:grid;grid-template-columns:repeat(15,minmax(0,1fr))}
+.key p{padding:clamp(30px,5vw,80px) 0;text-align:center;color:#141210;font-size:clamp(20px,2.1vw,32px);line-height:1.3}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 5vw;margin-top:28px}
+.three .slant{font-size:clamp(34px,4.8vw,72px);line-height:1.35;white-space:nowrap}.three p:last-child{margin:8px 0 0}
+.look{--e:clamp(64px,15.5vw,230px);position:relative;font-size:var(--e);line-height:1;padding-top:1em;margin:8px 0 28px}
+.look .slant{line-height:1.1;margin-left:clamp(92px,17vw,230px)}
+.look span{position:absolute;left:0;top:calc(var(--e)*(1.88 - var(--y)));font:600 clamp(13px,1.35vw,18px)/1.15 Archivo,system-ui,sans-serif;width:clamp(84px,16vw,210px);transform:translateY(-50%)}
+.verse{font-size:clamp(21px,2.75vw,38px);line-height:1.38;margin-top:22px}
+#bars{display:grid;gap:22px;align-content:start}#bars b{display:block;font-size:clamp(34px,4.6vw,60px);line-height:1;font-stretch:88%;margin-bottom:4px}
+#bars i{display:block;height:18px;margin-top:8px;background:linear-gradient(var(--ink) 0 0) 0/var(--n) 100% no-repeat color-mix(in srgb,var(--ink) 14%,transparent)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 6vw}
+pre{overflow-x:auto;margin:0 0 14px;padding:18px 20px;background:var(--ink);color:var(--bg);font:15px/1.55 ui-monospace,Consolas,monospace}
+footer{font-size:15px;color:var(--soft)}a{color:inherit}
+@media(max-width:900px){.key{grid-template-columns:repeat(5,minmax(0,1fr))}.key p{padding:20px 0}}
+@media(max-width:640px){.three,.split{grid-template-columns:minmax(0,1fr)}.size{margin-left:0}}
+</style>
+</head>
+<body>
+<main>
+<section class="band hero">
+  <header><h1>Slant</h1><p>A font that hears rhymes. Type anything.</p></header>
+  <textarea id="pad" class="slant" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="write your own line" aria-label="Type here to see which words rhyme" style="--size:64"></textarea>
+  <div class="tools">
+    <button data-text="neon">Neon verse</button><button data-text="ough">One spelling, five sounds</button><button data-text="toves">Nonsense poem</button><button data-text="">Clear</button>
+    <label class="switch"><input type="checkbox" id="calm">Rhymes only</label><label class="switch"><input type="checkbox" id="xray">X-ray</label>
+    <label class="size">Size <input type="range" id="size" min="16" max="120" value="64"></label>
+  </div>
+</section>
+
+<section class="key" aria-label="Colour of each vowel sound" id="key"></section>
+
+<section class="band">
+  <h2>Same colour, same vowel</h2>
+  <p>Warm colours are sounds made with the mouth wide open, cool ones with it nearly shut. Sounds that are easy to mix up get neighbouring colours, so near-rhymes look close too.</p>
+  <div class="three">
+    <div><p class="slant">snow, rain</p><p>Underline: a stressed sound with no partner yet. The last sound on a line always lights up, ready to be matched.</p></div>
+    <div><p class="slant">slow boat</p><p>Half fill: the same vowel is somewhere else on the line, but the endings differ.</p></div>
+    <div><p class="slant">go slow</p><p>Full fill: the vowel and the kind of ending both match. Slant rhymes like “time” and “line” count too.</p></div>
+  </div>
+</section>
+
+<section class="band flip">
+  <h2>The neural net is in the font file</h2>
+  <p>No script reads your text. Every letter carries hidden glyphs with no width, and each of those is a group of neurons, switched on or off. The rules that fonts normally use to join f and i into one shape update them letter by letter. The net reads each word four times, and the last pass picks the sound.</p>
+  <div class="look" id="look"><p class="slant xray">through</p></div>
+</section>
+
+<section class="band">
+  <h2>It guesses words it has never seen</h2>
+  <div class="split">
+    <div>
+      <p>There is no word list in the font. The net learned English spelling from a pronouncing dictionary, so it also has a go at names, slang and pure nonsense. None of the odd words below are in that dictionary, and “borogoves” and “outgrabe” never came up in training at all. It still hears that they rhyme with “toves” and “wabe”.</p>
+      <p class="slant verse">’Twas brillig, and the slithy toves<br>Did gyre and gimble in the wabe<br>All mimsy were the borogoves<br>And the mome raths outgrabe</p>
+    </div>
+    <div id="bars"></div>
+  </div>
+</section>
+
+<section class="band flip">
+  <div class="split">
+    <div><h2>Use it</h2><pre id="css">@font-face {
+  font-family: Slant;
+  src: url(Slant.woff2);
+}
+.lyrics { font-family: Slant; }
+
+/* rhymes only: "ss02"
+   see the neurons: "ss01" */
+.lyrics {
+  font-feature-settings: "ss02";
+}</pre>
+    <button id="copy">Copy CSS</button> <button id="save" hidden>Download font</button></div>
+    <div><h2>Good to know</h2><ul id="limits"></ul></div>
+  </div>
+</section>
+</main>
+<footer class="band">Letters based on Archivo (SIL Open Font License). Pronunciations learned from the CMU Pronouncing Dictionary, word counts from wordfreq. The poem is Lewis Carroll’s “Jabberwocky”, 1871.</footer>
+<script>
+{
+const $=id=>document.getElementById(id),pad=$('pad'),texts={
+neon:`neon on my sleeve, I believe
+in the scene that I weave
+let the night breathe`,
+ough:`though it was tough
+I coughed through dough
+and ploughed on enough`,
+toves:`’Twas brillig, and the slithy toves
+Did gyre and gimble in the wabe
+All mimsy were the borogoves
+And the mome raths outgrabe`};
+const pen=document.createElement('canvas').getContext('2d');
+let auto=true; // text is as large as the width allows, until the size is set by hand
+const fit=()=>{
+  if(auto){
+    pen.font='100px Slant';
+    const widest=Math.max(...(pad.value||texts.neon).split('\n').map(l=>pen.measureText(l).width)),size=Math.floor(Math.min(96,Math.max(16,97*pad.clientWidth/widest)));
+    $('size').value=size;pad.style.setProperty('--size',size);
+  }
+  if(!CSS.supports('field-sizing','content')){pad.style.height='auto';pad.style.height=pad.scrollHeight+'px'}
+};
+const show=t=>{pad.value=t;auto=true;fit()};
+document.querySelectorAll('[data-text]').forEach(b=>b.onclick=()=>{show(texts[b.dataset.text]??'');if(!b.dataset.text)pad.focus()});
+pad.oninput=fit;
+for(const mode of ['xray','calm'])$(mode).onchange=e=>{pad.classList.toggle(mode,e.target.checked);fit()};
+$('size').oninput=e=>{auto=false;pad.style.setProperty('--size',e.target.value);fit()};
+show(texts.neon);
+document.fonts.load('40px Slant').then(fit);
+addEventListener('resize',fit);
+
+const key={see:'#28dcf2',sit:'#35dcab',say:'#4acc5d',bed:'#c0e73f',cat:'#fdde32',my:'#fcab19',hot:'#fe7825',now:'#f84b4b',more:'#ff85a2',boy:'#fabcda',go:'#ef80ed',book:'#b48df4',you:'#68a5ff',up:'#dec39c',her:'#adaecd'};
+$('key').innerHTML=Object.entries(key).map(([w,c])=>`<p class="slant" style="background:${c}">${w}</p>`).join('');
+
+const layers=[[10,'left to right'],[10,'right to left'],[10,'left to right'],[10,'right to left']];
+let floor=.88;
+$('look').insertAdjacentHTML('beforeend',layers.map(([neurons,what])=>{const rows=Math.ceil(neurons/3),y=floor+rows*.029;floor+=rows*.058+.04;return `<span style="--y:${y}">${what}</span>`}).join(''));
+
+const scores=[[99,'of everyday words get the right rhyme sound, counted by how often people use them. It practised these.'],[66,'of words it has never seen, mostly rare surnames. That’s the real test.'],[80,'of the same surnames for the three big nets that taught it. They are far too large for a font.']];
+$('bars').innerHTML=scores.map(([n,what])=>`<div><b>${n}%</b>${what}<i style="--n:${n}%"></i></div>`).join('');
+
+$('limits').innerHTML=['It compares sounds along one line. A font can’t see past a line break, but the colours still match from line to line.','Give every lyric line its own line. Where a long one wraps by itself, the highlights near the wrap can be off.','English only, in a general American accent.','Words with two pronunciations, like “read” and “live”, get one.','Tested in Chrome, Edge and Firefox on Windows. Safari and iPhones are untested.'].map(t=>`<li>${t}</li>`).join('');
+$('copy').onclick=async e=>{try{await navigator.clipboard.writeText($('css').textContent);e.target.textContent='Copied'}catch{e.target.textContent='Select the text to copy it'}};
+
+const save=$('save'),file='Slant.woff2';
+if(self.claude?.use)claude.use('downloads').then(d=>{ // on claude.ai the page has to ask the viewer first
+  if(!d)return;
+  save.hidden=false;
+  save.onclick=async()=>{try{await d.save({filename:file,data:await(await fetch(file)).blob()});save.textContent='Saved'}catch(e){if(e.code!=='declined')save.textContent='Can’t save files here'}};
+});
+else{save.hidden=false;save.onclick=()=>Object.assign(document.createElement('a'),{href:file,download:file}).click()}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
