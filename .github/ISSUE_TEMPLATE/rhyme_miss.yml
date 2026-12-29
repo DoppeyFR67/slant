@@ -1,0 +1,41 @@
+name: "🎵 Misheard Word / Rhyme"
+description: "Report a word whose pronunciation or rhyme highlight sounds off"
+title: "[Rhyme]: "
+labels: ["🎵 rhyme-miss", "🧠 neural-net"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Slant predicts pronunciation purely from spelling using a tiny neural net compiled into OpenType `GSUB` tables (General American English).
+        Spotting words it mishears helps improve future training runs!
+
+  - type: input
+    id: word
+    attributes:
+      label: Word(s) affected
+      placeholder: "e.g., colonel, draught, hyperbole"
+    validations:
+      required: true
+
+  - type: textarea
+    id: line
+    attributes:
+      label: Full line of text
+      description: Include the full line so we can see rhyme context.
+      placeholder: "Paste the exact line here..."
+    validations:
+      required: true
+
+  - type: input
+    id: expected
+    attributes:
+      label: Expected vowel / rhyme partner
+      placeholder: "Should rhyme with 'kernel' (ER + L)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Extra notes
+      description: Is this slang, a proper noun, or a word with two pronunciations (like read/live/tear)?

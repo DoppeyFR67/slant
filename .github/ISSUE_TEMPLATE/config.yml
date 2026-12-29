@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "🎹 Live Slant Playground"
+    url: https://doppeyfr67.github.io/slant/
+    about: "Type lyrics in your browser and test rhymes + X-ray neuron mode live."
+  - name: "💬 GitHub Discussions"
+    url: https://github.com/DoppeyFR67/slant/discussions
+    about: "Share cool verses, ask questions, or talk about smart fonts & OpenType hacking."

@@ -1,0 +1,66 @@
+name: "🐛 Bug Report"
+description: "Something isn't rendering, shaping, or building right"
+title: "[Bug]: "
+labels: ["🐛 bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug in **Slant**! Please share the exact line of text and environment so we can reproduce it.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the bug.
+      placeholder: "The highlight shifts off by one letter when..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: sample-text
+    attributes:
+      label: Sample text / lyrics
+      description: Paste the exact line(s) that trigger the issue.
+      placeholder: |
+        neon on my sleeve, I believe
+        in the scene that I weave
+    validations:
+      required: false
+
+  - type: dropdown
+    id: format
+    attributes:
+      label: Font format / area
+      options:
+        - "dist/Slant.woff2 (Web)"
+        - "dist/Slant.ttf (Desktop)"
+        - "demo/index.html (Playground)"
+        - "compiler/ (Font builder)"
+        - "train/ (Training pipeline)"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: features
+    attributes:
+      label: Active OpenType features
+      options:
+        - label: 'Default (all rhymes + underlines)'
+        - label: 'ss01 (X-ray neuron view)'
+        - label: 'ss02 (Rhymes only, no underlines)'
+
+  - type: input
+    id: environment
+    attributes:
+      label: Browser / App & OS
+      description: e.g., Chrome 131 on Windows 11, Safari 18 on macOS, Firefox on Linux
+      placeholder: "Chrome 131 · Windows 11"
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or logs
+      description: Drag and drop screenshots or paste terminal output if relevant.

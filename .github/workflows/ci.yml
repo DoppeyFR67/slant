@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify-font:
+    name: Build & Verify OpenType Neural Net
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install build & verification dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install fonttools brotli uharfbuzz numpy
+
+      - name: Check demo verses against dictionary
+        run: python tests/check_demo.py
+
+      - name: Build font and verify 3,000 lines in HarfBuzz
+        run: python tests/check_font.py data/net.npz 3000

@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="960" height="220" role="img" aria-label="Slant 15-Vowel OKLCH Color Spectrum">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#131820"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#28dcf2"/>
+      <stop offset="28%" stop-color="#c0e73f"/>
+      <stop offset="48%" stop-color="#fe7825"/>
+      <stop offset="68%" stop-color="#ef80ed"/>
+      <stop offset="86%" stop-color="#68a5ff"/>
+      <stop offset="100%" stop-color="#adaecd"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="218" rx="16" fill="url(#bgGrad)" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="24" y="18" width="912" height="3" rx="1.5" fill="url(#barGrad)" opacity="0.9"/>
+
+  <text x="24" y="44" fill="#f6f3ee" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="1.4">OKLCH VOWEL COLOR PALETTE</text>
+  <text x="936" y="44" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">WARM = MOUTH WIDE OPEN  ·  COOL = NEARLY SHUT</text>
+
+  <!-- 15 Vowel Tiles (width 56, gap 5.14 -> 15*56 + 14*5.14 = 912) -->
+  <g font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">
+    <!-- 1: see IY -->
+    <rect x="24" y="64" width="56" height="96" rx="10" fill="#28dcf2"/>
+    <text x="52" y="108" fill="#141210" font-size="16" font-weight="800">see</text>
+    <text x="52" y="132" fill="#141210" font-size="10.5" font-weight="700" opacity="0.65" font-family="ui-monospace, monospace">IY</text>
+    <text x="52" y="180" fill="#8b949e" font-size="9.5" font-family="ui-monospace, monospace">#28dcf2</text>
+
+    <!-- 2: sit IH -->
+    <rect x="85.1" y="64" width="56" height="96" rx="10" fill="#35dcab"/>
+    <text x="113.1" y="108" fill="#141210" font-size="16" font-weight="800">sit</text>
+    <text x="113.1" y="132" fill="#141210" font-size="10.5" font-weight="700" opacity="0.65" font-family="ui-monospace, monospace">IH</text>
+    <text x="113.1" y="180" fill="#8b949e" font-size="9.5" font-family="ui-monospace, monospace">#35dcab</text>
+
+    <!-- 3: say EY -->
+    <rect x="146.2" y="64" width="56" height="96" rx="10" fill="#4acc5d"/>
+    <text x="174.2" y="108" fill="#141210" font-size="16" font-weight="800">say</text>
+    <text x="174.2" y="132" fill="#141210" font-size="10.5" font-weight="700" opacity="0.65" font-family="ui-monospace, monospace">EY</text>
+    <text x="174.2" y="180" fill="#8b949e" font-size="9.5" font-family="ui-monospace, monospace">#4acc5d</text>
+
+    <!-- 4: bed EH -->
+    <rect x="207.3" y="64" width="56" height="96" rx="10" fill="#c0e73f"/>
+    <text x="235.3" y="108" fill="#141210" font-size="16" font-weight="800">bed</text>
+    <text x="235.3" y="132" fill="#141210" font-size="10.5" font-weight="700" opacity="0.65" font-family="ui-monospace, monospace">EH</text>
+    <text x="235.3" y="180" fill="#8b949e" font-size="9.5" font-family="ui-monospace, monospace">#c0e73f</text>
+
+    <!-- 5: cat AE -->
+    <rect x="268.4" y="64" width="56" height="96" rx="10" fill="#fdde32"/>
+    <text x="296.4" y="108" fill="#141210" font-size="16" font-weight="800">cat</text>
+    <text x="296.4" y="132" fill="#141210" font-size="10.5" font-weight="700" opacity="0.65" font-family="ui-monospace, monospace">AE</text>
+    <text x="296.4" y="180" fill="#8b949e" font-size="9.5" font-family="ui-monospace, monospace">#fdde32</text>
+
+    <!-- 6: my AY -->
+    <rect x="329.5" y="64" width="56" height="96" rx="10" fill="#fcab19"/>
+    <text x="357.5" y="108" fill="#141210" font-size="16" font-weight="800">my</text>
+    <text x="357.5" y="132" fill="#141210" font-size="10.5" font-weight="700" opacity="0.65" font-family="ui-monospace, monospace">AY</text>
+    <text x="357.5" y="180" fill="#8b949e" font-size="9.5" font-family="ui-monospace, monospace">#fcab19</text>
+
+    <!-- 7: hot AA -->
+    <rect x="390.6" y="64" width="56" height="96" rx="10" fill="#fe7825"/>
+    <text x="418.6" y="108" fill="#141210" font-size="16" font-weight="800">hot</text>
+    <text x="418.6" y="132" fill="#141210" font-size="10.5" font-weight="700" opacity="0.65" font-family="ui-monospace, monospace">AA</text>
+    <text x="418.6" y="180" fill="#8b949e" font-size="9.5" font-family="ui-monospace, monospace">#fe7825</text>
+
+    <!-- 8: now AW -->
+    <rect x="451.7" y="64" width="56" height="96" rx="10" fill="#f84b4b"/>
+    <text x="479.7" y="108" fill="#141210" font-size="16" font-weight="800">now</text>
+    <text x="479.7" y="132" fill="#141210" font-size="10.5" font-weight="700" opacity="0.65" font-family="ui-monospace, monospace">AW</text>
+    <text x="479.7" y="180" fill="#8b949e" font-size="9.5" font-family="ui-monospace, monospace">#f84b4b</text>
+
+    <!-- 9: more AO -->
+    <rect x="512.8" y="64" width="56" height="96" rx="10" fill="#ff85a2"/>
+    <text x="540.8" y="108" fill="#141210" font-size="15.5" font-weight="800">more</text>
+    <text x="540.8" y="132" fill="#141210" font-size="10.5" font-weight="700" opacity="0.65" font-family="ui-monospace, monospace">AO</text>
+    <text x="540.8" y="180" fill="#8b949e" font-size="9.5" font-family="ui-monospace, monospace">#ff85a2</text>
+
+    <!-- 10: boy OY -->
+    <rect x="573.9" y="64" width="56" height="96" rx="10" fill="#fabcda"/>
+    <text x="601.9" y="108" fill="#141210" font-size="16" font-weight="800">boy</text>
+    <text x="601.9" y="132" fill="#141210" font-size="10.5" font-weight="700" opacity="0.65" font-family="ui-monospace, monospace">OY</text>
+    <text x="601.9" y="180" fill="#8b949e" font-size="9.5" font-family="ui-monospace, monospace">#fabcda</text>
+
+    <!-- 11: go OW -->
+    <rect x="635" y="64" width="56" height="96" rx="10" fill="#ef80ed"/>
+    <text x="663" y="108" fill="#141210" font-size="16" font-weight="800">go</text>
+    <text x="663" y="132" fill="#141210" font-size="10.5" font-weight="700" opacity="0.65" font-family="ui-monospace, monospace">OW</text>
+    <text x="663" y="180" fill="#8b949e" font-size="9.5" font-family="ui-monospace, monospace">#ef80ed</text>
+
+    <!-- 12: book UH -->
+    <rect x="696.1" y="64" width="56" height="96" rx="10" fill="#b48df4"/>
+    <text x="724.1" y="108" fill="#141210" font-size="15.5" font-weight="800">book</text>
+    <text x="724.1" y="132" fill="#141210" font-size="10.5" font-weight="700" opacity="0.65" font-family="ui-monospace, monospace">UH</text>
+    <text x="724.1" y="180" fill="#8b949e" font-size="9.5" font-family="ui-monospace, monospace">#b48df4</text>
+
+    <!-- 13: you UW -->
+    <rect x="757.2" y="64" width="56" height="96" rx="10" fill="#68a5ff"/>
+    <text x="785.2" y="108" fill="#141210" font-size="16" font-weight="800">you</text>
+    <text x="785.2" y="132" fill="#141210" font-size="10.5" font-weight="700" opacity="0.65" font-family="ui-monospace, monospace">UW</text>
+    <text x="785.2" y="180" fill="#8b949e" font-size="9.5" font-family="ui-monospace, monospace">#68a5ff</text>
+
+    <!-- 14: up AH -->
+    <rect x="818.3" y="64" width="56" height="96" rx="10" fill="#dec39c"/>
+    <text x="846.3" y="108" fill="#141210" font-size="16" font-weight="800">up</text>
+    <text x="846.3" y="132" fill="#141210" font-size="10.5" font-weight="700" opacity="0.65" font-family="ui-monospace, monospace">AH</text>
+    <text x="846.3" y="180" fill="#8b949e" font-size="9.5" font-family="ui-monospace, monospace">#dec39c</text>
+
+    <!-- 15: her ER -->
+    <rect x="879.4" y="64" width="56.6" height="96" rx="10" fill="#adaecd"/>
+    <text x="907.7" y="108" fill="#141210" font-size="16" font-weight="800">her</text>
+    <text x="907.7" y="132" fill="#141210" font-size="10.5" font-weight="700" opacity="0.65" font-family="ui-monospace, monospace">ER</text>
+    <text x="907.7" y="180" fill="#8b949e" font-size="9.5" font-family="ui-monospace, monospace">#adaecd</text>
+  </g>
+
+  <text x="480" y="204" text-anchor="middle" fill="#6e7681" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">Neighboring vowels share neighboring hues — so near-rhymes look visually close too</text>
+</svg>
